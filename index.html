@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#C8A96E" />
+  <meta name="description" content="Revisão de Lucas M - Filosofia" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Revisão LM" />
+  <title>Revisão de Lucas M</title>
+
+  <!-- PWA Manifest inline -->
+  <link rel="manifest" href="data:application/json,{%22name%22:%22Revis%C3%A3o%20de%20Lucas%20M%22,%22short_name%22:%22LucasM%22,%22start_url%22:%22.%2Findex.html%22,%22display%22:%22standalone%22,%22background_color%22:%22%23F5ECD7%22,%22theme_color%22:%22%23C8A96E%22,%22icons%22:[{%22src%22:%22icon-192.png%22,%22sizes%22:%22192x192%22,%22type%22:%22image%2Fpng%22},{%22src%22:%22icon-512.png%22,%22sizes%22:%22512x512%22,%22type%22:%22image%2Fpng%22}]}" />
+
+  <!-- Apple Touch Icon inline base64 -->
+  <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --beige-50:  #FDFAF4;
+      --beige-100: #F5ECD7;
+      --beige-200: #EDD8B5;
+      --beige-300: #E0C490;
+      --beige-400: #C8A96E;
+      --beige-500: #A8844A;
+      --beige-600: #7A5C2E;
+      --brown-dark: #3E2B1A;
+      --olive:      #6B7C4A;
+      --cream:      #FDFAF4;
+    }
+
+    * { scroll-behavior: smooth; box-sizing: border-box; }
+
+    body {
+      background-color: var(--beige-100);
+      font-family: 'Lato', sans-serif;
+      color: var(--brown-dark);
+      min-height: 100vh;
+    }
+
+    .font-display { font-family: 'Playfair Display', serif; }
+
+    /* Subtle grain texture on header */
+    .grain-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* Topic cards */
+    .topic-btn {
+      background: linear-gradient(135deg, var(--beige-200), var(--beige-300));
+      border: 2px solid var(--beige-400);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(120, 90, 46, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      text-align: left;
+    }
+    .topic-btn:hover {
+      background: linear-gradient(135deg, var(--beige-300), var(--beige-400));
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(120, 90, 46, 0.22);
+    }
+    .topic-btn:active { transform: translateY(0px); }
+
+    .topic-icon {
+      width: 48px; height: 48px; min-width: 48px;
+      border-radius: 12px;
+      background: var(--beige-500);
+      color: var(--cream);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    /* Content panels */
+    .panel {
+      display: none;
+      animation: slideDown 0.4s ease;
+    }
+    .panel.open { display: block; }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-inner {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-top: 0.75rem;
+      border-left: 5px solid var(--beige-500);
+      box-shadow: 0 4px 20px rgba(120, 90, 46, 0.1);
+    }
+
+    .keyword-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--beige-500);
+      color: white;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+    }
+    .step-num {
+      min-width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--beige-400);
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .info-box {
+      background: var(--beige-100);
+      border: 1px solid var(--beige-300);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+
+    .quote-block {
+      border-left: 4px solid var(--beige-400);
+      padding: 0.6rem 1rem;
+      font-style: italic;
+      color: var(--beige-600);
+      background: var(--beige-100);
+      border-radius: 0 10px 10px 0;
+      margin: 1rem 0;
+    }
+
+    /* Quick memo cards */
+    .memo-card {
+      background: linear-gradient(145deg, var(--beige-200), var(--beige-100));
+      border: 2px solid var(--beige-300);
+      border-radius: 16px;
+      padding: 1.25rem;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(120, 90, 46, 0.1);
+    }
+    .memo-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .memo-name { font-size: 0.95rem; font-weight: 700; color: var(--beige-600); margin-bottom: 0.35rem; }
+    .memo-text { font-size: 0.88rem; color: var(--brown-dark); }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--cream);
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: 0 6px 24px rgba(120, 90, 46, 0.13);
+      margin-top: 0.5rem;
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1.1rem;
+      border-radius: 12px;
+      border: 2px solid var(--beige-300);
+      background: var(--beige-100);
+      margin-bottom: 0.6rem;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: var(--brown-dark);
+      transition: all 0.25s;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--beige-500);
+      background: var(--beige-200);
+      transform: translateX(4px);
+    }
+    .quiz-option.correct  { border-color: #5A8A4A; background: #EAF4E6; color: #2E5A20; }
+    .quiz-option.wrong    { border-color: #A94A4A; background: #F4E6E6; color: #6B2020; }
+    .quiz-option:disabled { cursor: default; }
+
+    .opt-letter {
+      min-width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--beige-400);
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    .quiz-option.correct .opt-letter { background: #5A8A4A; }
+    .quiz-option.wrong   .opt-letter { background: #A94A4A; }
+
+    .quiz-feedback {
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      font-size: 0.93rem;
+      font-weight: 600;
+      margin-top: 0.75rem;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct { background: #EAF4E6; color: #2E5A20; border: 1px solid #5A8A4A; }
+    .quiz-feedback.wrong   { background: #F4E6E6; color: #6B2020; border: 1px solid #A94A4A; }
+
+    .progress-bar {
+      height: 6px;
+      background: var(--beige-300);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--beige-400), var(--beige-600));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--beige-400), transparent);
+      margin: 2rem 0;
+    }
+
+    /* Header gradient */
+    .header-bg {
+      background: linear-gradient(160deg, var(--beige-500) 0%, var(--beige-600) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .header-bg::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--beige-600);
+      border-bottom: 2px solid var(--beige-300);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Navigation dots */
+    .nav-btn {
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.25s;
+      border: 2px solid rgba(255,255,255,0.4);
+      color: white;
+      background: rgba(255,255,255,0.12);
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.25); }
+
+    @media (max-width: 640px) {
+      .panel-inner { padding: 1.25rem; }
+      .quiz-card   { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header-bg text-white px-5 py-8 mb-6 relative">
+    <div class="max-w-xl mx-auto relative z-10">
+      <p class="text-xs font-bold uppercase tracking-widest opacity-70 mb-1">Material de Estudo</p>
+      <h1 class="font-display text-3xl font-bold leading-tight mb-1">Revisão de Lucas M</h1>
+      <p class="opacity-80 text-sm">Filosofia · Comte, Sócrates & Sofistas</p>
+    </div>
+  </header>
+
+  <main class="max-w-xl mx-auto px-4 pb-16">
+
+    <!-- NAVIGATION HINT -->
+    <p class="text-xs text-center text-beige-600 opacity-60 mb-5 font-bold uppercase tracking-wider" style="color:var(--beige-600);">
+      Toque em um tópico para expandir ↓
+    </p>
+
+    <!-- ========================== COMTE ========================== -->
+    <section class="mb-3">
+      <button class="topic-btn" onclick="toggle('comte')">
+        <div class="topic-icon">🔬</div>
+        <div>
+          <p class="font-bold text-base" style="color:var(--brown-dark)">Auguste Comte</p>
+          <p class="text-xs opacity-60" style="color:var(--beige-600)">Lei dos Três Estados · Positivismo</p>
+        </div>
+        <span id="arrow-comte" class="ml-auto text-xl" style="color:var(--beige-500)">﹀</span>
+      </button>
+      <div id="panel-comte" class="panel">
+        <div class="panel-inner">
+          <p class="font-display text-xl font-bold mb-3" style="color:var(--beige-600)">Auguste Comte</p>
+          <p class="text-sm mb-4 leading-relaxed">Imagine a humanidade crescendo igual uma criança:</p>
+
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <p class="font-bold text-sm" style="color:var(--beige-600)">Teológico → criança pequena</p>
+              <p class="text-sm mt-0.5">"Tudo é Deus ou magia."</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <p class="font-bold text-sm" style="color:var(--beige-600)">Metafísico → adolescente</p>
+              <p class="text-sm mt-0.5">"Existem forças misteriosas."</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <p class="font-bold text-sm" style="color:var(--beige-600)">Positivo → adulto</p>
+              <p class="text-sm mt-0.5">"Vamos provar pela ciência."</p>
+            </div>
+          </div>
+
+          <div class="info-box mt-4">
+            <p class="text-xs font-bold uppercase tracking-wide mb-1" style="color:var(--beige-500)">Resumo da evolução</p>
+            <p class="text-sm font-semibold">Religião → Filosofia → Ciência</p>
+          </div>
+
+          <div class="divider" style="margin:1.25rem 0;"></div>
+
+          <p class="font-display text-base font-bold mb-3" style="color:var(--beige-600)">Ordem e Progresso</p>
+          <div class="info-box">
+            <p class="text-sm"><span class="font-bold" style="color:var(--beige-600)">🏛️ Ordem</span> = sociedade organizada.</p>
+          </div>
+          <div class="info-box">
+            <p class="text-sm"><span class="font-bold" style="color:var(--beige-600)">🚀 Progresso</span> = avanço científico.</p>
+          </div>
+
+          <div class="mt-4 flex items-center gap-2">
+            <span class="keyword-badge">Ciência resolve</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== SOFISTAS ========================= -->
+    <section class="mb-3">
+      <button class="topic-btn" onclick="toggle('sofistas')">
+        <div class="topic-icon">🗣️</div>
+        <div>
+          <p class="font-bold text-base" style="color:var(--brown-dark)">Os Sofistas</p>
+          <p class="text-xs opacity-60" style="color:var(--beige-600)">Protágoras · Persuasão · Relativismo</p>
+        </div>
+        <span id="arrow-sofistas" class="ml-auto text-xl" style="color:var(--beige-500)">﹀</span>
+      </button>
+      <div id="panel-sofistas" class="panel">
+        <div class="panel-inner">
+          <p class="font-display text-xl font-bold mb-3" style="color:var(--beige-600)">Sofistas <span class="text-base font-normal opacity-60">— Protágoras</span></p>
+          <p class="text-sm mb-3 leading-relaxed">Os sofistas eram tipo: <em>"O importante é convencer."</em></p>
+
+          <div class="info-box">
+            <ul class="space-y-1 text-sm">
+              <li>✦ Ensinavam debate</li>
+              <li>✦ Cobravam dinheiro</li>
+              <li>✦ Não acreditavam em verdade absoluta</li>
+            </ul>
+          </div>
+
+          <div class="quote-block">
+            Uma pessoa fala "isso é certo". Outra fala "isso é errado". Os sofistas diziam: <strong>"Depende do ponto de vista."</strong>
+          </div>
+
+          <div class="mt-4 flex items-center gap-2">
+            <span class="keyword-badge">Persuasão</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== SÓCRATES ========================= -->
+    <section class="mb-3">
+      <button class="topic-btn" onclick="toggle('socrates')">
+        <div class="topic-icon">🏛️</div>
+        <div>
+          <p class="font-bold text-base" style="color:var(--brown-dark)">Sócrates</p>
+          <p class="text-xs opacity-60" style="color:var(--beige-600)">Maiêutica · Ironia Socrática · Verdade</p>
+        </div>
+        <span id="arrow-socrates" class="ml-auto text-xl" style="color:var(--beige-500)">﹀</span>
+      </button>
+      <div id="panel-socrates" class="panel">
+        <div class="panel-inner">
+          <p class="font-display text-xl font-bold mb-3" style="color:var(--beige-600)">Sócrates</p>
+          <p class="text-sm mb-3 leading-relaxed">Sócrates era tipo: <em>"Não quero vencer debate. Quero descobrir a verdade."</em></p>
+
+          <div class="info-box">
+            <ul class="space-y-1 text-sm">
+              <li>✦ Não cobrava</li>
+              <li>✦ Fazia perguntas</li>
+              <li>✦ Queria fazer a pessoa pensar</li>
+            </ul>
+          </div>
+
+          <p class="font-bold text-sm mt-4 mb-2" style="color:var(--beige-600)">Método:</p>
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <p class="text-sm">A pessoa percebe que não sabe.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <p class="text-sm">Começa a pensar e aprender.</p>
+          </div>
+
+          <div class="quote-block mt-4">
+            <strong>"Só sei que nada sei."</strong>
+          </div>
+
+          <div class="mt-4 flex items-center gap-2">
+            <span class="keyword-badge">Verdade</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COMPARATIVO ========================== -->
+    <section class="mb-3">
+      <button class="topic-btn" onclick="toggle('compare')">
+        <div class="topic-icon">⚔️</div>
+        <div>
+          <p class="font-bold text-base" style="color:var(--brown-dark)">Sócrates × Sofistas</p>
+          <p class="text-xs opacity-60" style="color:var(--beige-600)">Comparativo rápido para memorizar</p>
+        </div>
+        <span id="arrow-compare" class="ml-auto text-xl" style="color:var(--beige-500)">﹀</span>
+      </button>
+      <div id="panel-compare" class="panel">
+        <div class="panel-inner">
+          <p class="font-display text-xl font-bold mb-4" style="color:var(--beige-600)">Jeito mais fácil de memorizar</p>
+          <div class="grid grid-cols-1 gap-3">
+            <div class="memo-card">
+              <div class="memo-icon">🔬</div>
+              <div class="memo-name">Comte</div>
+              <div class="memo-text font-semibold">Ciência resolve.</div>
+            </div>
+            <div class="memo-card">
+              <div class="memo-icon">🗣️</div>
+              <div class="memo-name">Sofistas</div>
+              <div class="memo-text font-semibold">Convencer é o importante.</div>
+            </div>
+            <div class="memo-card">
+              <div class="memo-icon">🏛️</div>
+              <div class="memo-name">Sócrates</div>
+              <div class="memo-text font-semibold">Buscar a verdade é o importante.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ DIVIDER ============================ -->
+    <div class="divider"></div>
+
+    <!-- ============================ QUIZ ============================== -->
+    <section id="quiz-section">
+      <div class="mb-4">
+        <p class="text-xs font-bold uppercase tracking-widest mb-1" style="color:var(--beige-500)">Treino</p>
+        <h2 class="font-display text-2xl font-bold" style="color:var(--beige-600)">Quiz Rápido</h2>
+        <p class="text-sm opacity-70 mt-0.5">Teste seus conhecimentos — uma tentativa por pergunta.</p>
+      </div>
+
+      <!-- SCORE DISPLAY -->
+      <div id="score-display" class="text-center mb-4" style="display:none;">
+        <p class="text-sm font-bold" style="color:var(--beige-600)">
+          Pontuação: <span id="score-val">0</span> / <span id="score-total">0</span>
+        </p>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="progress-bar">
+        <div class="progress-fill" id="quiz-progress" style="width:0%"></div>
+      </div>
+
+      <!-- Question counter -->
+      <p class="text-xs text-right mb-3" style="color:var(--beige-500);">
+        <span id="q-current">0</span> / <span id="q-total">0</span> respondidas
+      </p>
+
+      <!-- Questions container -->
+      <div id="quiz-container"></div>
+
+      <!-- Restart -->
+      <div class="text-center mt-6">
+        <button onclick="restartQuiz()" class="px-6 py-2.5 rounded-full text-sm font-bold uppercase tracking-wide text-white transition-all hover:opacity-90 active:scale-95" style="background:var(--beige-600);">
+          🔄 Reiniciar Quiz
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="text-center mt-10 text-xs opacity-40" style="color:var(--brown-dark);">
+      Revisão de Lucas M · Filosofia
+    </div>
+
+  </main>
+
+  <script>
+    // ============================================================
+    //  TOGGLE PANELS
+    // ============================================================
+    function toggle(id) {
+      const panel = document.getElementById('panel-' + id);
+      const arrow = document.getElementById('arrow-' + id);
+      const isOpen = panel.classList.contains('open');
+      panel.classList.toggle('open', !isOpen);
+      arrow.textContent = isOpen ? '﹀' : '︿';
+    }
+
+    // ============================================================
+    //  QUIZ DATA
+    // ============================================================
+    const questions = [
+      {
+        q: "Qual filósofo dizia que a humanidade passa por três estados: teológico, metafísico e positivo?",
+        options: ["Sócrates", "Protágoras", "Auguste Comte", "Platão"],
+        answer: 2
+      },
+      {
+        q: "No estado teológico de Comte, como o ser humano explicava os fenômenos?",
+        options: ["Pela ciência experimental", "Por forças misteriosas e abstratas", "Pela razão filosófica", "Por deuses e magia"],
+        answer: 3
+      },
+      {
+        q: "O que significa 'Ordem e Progresso' para Auguste Comte?",
+        options: ["Ordem = guerra; Progresso = paz", "Ordem = religião; Progresso = arte", "Ordem = sociedade organizada; Progresso = avanço científico", "Ordem = democracia; Progresso = economia"],
+        answer: 2
+      },
+      {
+        q: "Qual era o objetivo principal dos Sofistas?",
+        options: ["Buscar a verdade absoluta", "Convencer e persuadir", "Praticar a matemática", "Estudar a natureza"],
+        answer: 1
+      },
+      {
+        q: "Os Sofistas acreditavam em verdade absoluta?",
+        options: ["Sim, sempre", "Somente em matemática", "Dependia do filósofo", "Não, a verdade dependia do ponto de vista"],
+        answer: 3
+      },
+      {
+        q: "Qual era a principal diferença entre Sócrates e os Sofistas em relação ao pagamento?",
+        options: ["Sócrates cobrava mais caro", "Os Sofistas não cobravam; Sócrates cobrava", "Sócrates não cobrava; os Sofistas cobravam", "Ambos não cobravam"],
+        answer: 2
+      },
+      {
+        q: "Qual é a famosa frase atribuída a Sócrates?",
+        options: ['"O homem é a medida de todas as coisas."', '"Só sei que nada sei."', '"Penso, logo existo."', '"A ciência é o único caminho."'],
+        answer: 1
+      },
+      {
+        q: "O método socrático começa com qual etapa?",
+        options: ["A pessoa aprende a debater", "A pessoa percebe que não sabe", "A pessoa memoriza conceitos", "A pessoa lê textos filosóficos"],
+        answer: 1
+      },
+      {
+        q: "Qual palavra-chave resume melhor a filosofia dos Sofistas?",
+        options: ["Verdade", "Ciência", "Persuasão", "Metafísica"],
+        answer: 2
+      },
+      {
+        q: "No estado positivo de Comte, o que guia o conhecimento humano?",
+        options: ["A fé e a religião", "As forças sobrenaturais", "A ciência e a prova empírica", "A magia e os rituais"],
+        answer: 2
+      }
+    ];
+
+    // ============================================================
+    //  QUIZ LOGIC
+    // ============================================================
+    let answered = 0;
+    let score = 0;
+
+    function buildQuiz() {
+      answered = 0;
+      score = 0;
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+      document.getElementById('q-total').textContent = questions.length;
+      document.getElementById('q-current').textContent = '0';
+      document.getElementById('quiz-progress').style.width = '0%';
+      document.getElementById('score-display').style.display = 'none';
+
+      const letters = ['A', 'B', 'C', 'D'];
+
+      questions.forEach((q, qi) => {
+        // Shuffle options keeping track of correct answer
+        const indexed = q.options.map((opt, i) => ({ opt, correct: i === q.answer }));
+        // Fisher-Yates shuffle
+        for (let i = indexed.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+        }
+
+        const card = document.createElement('div');
+        card.className = 'quiz-card mb-4';
+        card.id = 'qcard-' + qi;
+
+        let optionsHTML = '';
+        indexed.forEach((item, oi) => {
+          optionsHTML += `
+            <button class="quiz-option" id="qopt-${qi}-${oi}" onclick="answer(${qi}, ${oi}, ${item.correct})">
+              <span class="opt-letter">${letters[oi]}</span>
+              <span>${item.opt}</span>
+            </button>`;
+        });
+
+        card.innerHTML = `
+          <p class="text-xs font-bold uppercase tracking-wide mb-2" style="color:var(--beige-500);">Questão ${qi + 1} de ${questions.length}</p>
+          <p class="font-semibold text-sm leading-relaxed mb-4" style="color:var(--brown-dark);">${q.q}</p>
+          ${optionsHTML}
+          <div class="quiz-feedback" id="qfb-${qi}"></div>`;
+
+        container.appendChild(card);
+      });
+    }
+
+    function answer(qi, oi, isCorrect) {
+      // Disable all options in this question
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`qopt-${qi}-${i}`);
+        if (btn) btn.disabled = true;
+      }
+
+      const chosen = document.getElementById(`qopt-${qi}-${oi}`);
+      const fb = document.getElementById(`qfb-${qi}`);
+
+      if (isCorrect) {
+        chosen.classList.add('correct');
+        fb.textContent = '✅ Correto! Muito bem!';
+        fb.className = 'quiz-feedback show correct';
+        score++;
+      } else {
+        chosen.classList.add('wrong');
+        // Highlight the correct one
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`qopt-${qi}-${i}`);
+          if (btn && btn.querySelector('.opt-letter')) {
+            // check by data
+          }
+        }
+        fb.textContent = '❌ Errado! Revise o conteúdo acima.';
+        fb.className = 'quiz-feedback show wrong';
+      }
+
+      answered++;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const pct = (answered / questions.length) * 100;
+      document.getElementById('quiz-progress').style.width = pct + '%';
+      document.getElementById('q-current').textContent = answered;
+
+      if (answered === questions.length) {
+        const display = document.getElementById('score-display');
+        display.style.display = 'block';
+        document.getElementById('score-val').textContent = score;
+        document.getElementById('score-total').textContent = questions.length;
+        // Scroll to score
+        display.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function restartQuiz() {
+      buildQuiz();
+      document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Init
+    buildQuiz();
+  </script>
+</body>
+</html>
